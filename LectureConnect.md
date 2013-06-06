@@ -1,0 +1,1 @@
+LectureConnects is the server side of AccessMath. It handles streaming lectures to devices, managing lecture instances, and hosts the admin console. The live testing server management console sits at http://michaeltimbrook.com:3000 and the socket connections are received on port 9000 from the devices.
