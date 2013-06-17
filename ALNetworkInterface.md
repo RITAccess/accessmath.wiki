@@ -2,23 +2,23 @@ This is a singleton that lives in the application delegate as server. This inter
 
 ### Connecting to the server
 First you need to get a reference to the interface. You can access this from the application delegate.
-```Objective-c
+```objective-c
 AccessLectureAppDelegate *app = [[UIApplication sharedApplication] delegate];
 ALNetworkInterface *streamServer = app.server;
 ```
 You can set the connection URL by setting the property on the server. The URL is in string format and the port and protocol are defined by the interface.
-```Objective-c
+```objective-c
 [streamServer setConnectionURL:@"localhost"];
 ```
 To download a lecture from the server simple use ```getFullLecture:completion:```.
-```Objective-c
+```objective-c
 [streamServer getFullLecture:@"Lecture Name" completion:^(Lecture *lecture, BOOL found) {
     if (found)
         // Use lecture
 }];
 ```
 To access a stream you first need to set up a delegate to receive updates from the server. Follow the ```<LectureStreaming>``` protocol.
-```Objective-c
+```objective-c
 @interface MyClass : NSObject <LectureStreaming>
 
 @end
