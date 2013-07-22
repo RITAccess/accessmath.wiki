@@ -29,7 +29,7 @@ for (int i = 0; i < 10; i++) {
 
 #### Variables
 * Method parameters should start with a lowercase and no more then two words
-* If methods parameters should be camel case
+* Method parameters should be camel case
 * Properties should start with a lowercase and be camel case
 * Properties should be accessed with the ```_``` syntax
 * Properties in the header are expected to be publicly used and should be documented, if they should be private they can be declaired in a class extention in the .m file
