@@ -1,35 +1,36 @@
 These are the "guidelines" that we should follow.
-#### Method declarations should be written the following way.
+#### Method Declarations
 ```
 - (void)methodName:(id)param moreOfMethodName:(id)param
 ```
 * Space after the class/instance identifier
 * No space after return type
-* Camel case starting with a lower case for names of methods
-* Method names should clearly express the functionality of method and remove ambiguity
+* Camel case starting with a lowercase for names of methods
+* Method names should clearly express the functionality of method thus removing ambiguity
 
-#### Braces should follow inline for methods and egyptian otherwise
+#### Blocking
 ```
 // Methods
 + (instanceType)new
 {
 
 }
-// for if else block etc...
+// For, if, else block etc...
 for (int i = 0; i < 10; i++) {
 
 }
 ```
-* For egyptian style there should be a space before the opening bracket
+* If the block's a method, the braces should be inline, otherwise Egyptian
+* For Egyptian style there should be a space before the opening bracket
 
-#### For loop and conditionals
+#### Loops and Conditionals
 * Space after for/if before condition
 * No space inside ```()```
 * Space after ```;``` inside for loop
 
 #### Variables
-* Method parameters should start with a lowercase and no more then two words
-* Method parameters should be camel case
+* Method parameters should start with lowercase and be no more than two words
+* Method parameters should be camelcase
 * Properties should start with a lowercase and be camel case
 * Properties should be accessed with the ```_``` syntax
 * Properties in the header are expected to be publicly used and should be documented, if they should be private they can be declared in a class extension in the .m file
@@ -37,7 +38,7 @@ for (int i = 0; i < 10; i++) {
 * Private instance variables should start with an ```_```
 
 #### Documentation
-* Public methods should be documented in the header like follows
+* Public methods should be documented in the header:
 
 ```
 /**
@@ -52,7 +53,7 @@ for (int i = 0; i < 10; i++) {
  */
  - (NSString *)myMethod:(NSInteger)number;
 ```
-* Properties should provide a brief description in the same formate
-* Inline comments should provide clarity to anything that may be ambiguous, code should be broken up well enough that lines shouldn't need more explaining beyond method names
+* Properties should provide a brief description in the same format
+* Inline comments should provide clarity to anything that may be ambiguous; code should be broken up well enough that lines shouldn't need additional explanation beyond method names
 
 ##### Any questions regarding clarification can be expressed in the discussion issue [#89](https://github.com/ritaccess/accessmath/issues/89)
