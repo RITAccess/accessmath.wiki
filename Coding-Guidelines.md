@@ -55,4 +55,4 @@ for (int i = 0; i < 10; i++) {
 * Properties should provide a brief description in the same formate
 * Inline comments should provide clairty to anything that may be ambiguous, code should be broken up well enough that lines shouldn't need more explaining beyond method names
 
-##### Any questions regarding clarification can be expressed in the discussion issue #89
+##### Any questions regarding clarification can be expressed in the discussion issue [#89](https://github.com/ritaccess/accessmath/issues/89)
