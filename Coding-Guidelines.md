@@ -1,6 +1,6 @@
 These are the "guidelines" that we should follow.
 
-### Class Declarations
+#### Class Declarations
 ```
 @implementation ClassName {
 
