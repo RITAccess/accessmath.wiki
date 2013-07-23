@@ -1,4 +1,13 @@
 These are the "guidelines" that we should follow.
+
+### Class Declarations
+```
+@implementation ClassName {
+
+}
+```
+* Classes should have Egyptian style braces for local variable declarations
+
 #### Method Declarations
 ```
 - (void)methodName:(id)param moreOfMethodName:(id)param
