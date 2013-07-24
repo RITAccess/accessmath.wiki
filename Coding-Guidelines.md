@@ -8,6 +8,9 @@ These are the "guidelines" that we should follow.
 ```
 * Classes should have Egyptian style braces for local variable declarations
 
+#### Interface Declarations
+* Newline after ```@interface``` and before ```@end```
+
 #### Method Declarations
 ```
 - (void)methodName:(id)param moreOfMethodName:(id)param
