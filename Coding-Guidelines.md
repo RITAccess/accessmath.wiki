@@ -2,7 +2,8 @@ These are the "guidelines" that we should follow.
 
 #### Class Declarations
 ```
-@implementation ClassName {
+@implementation ClassName
+{
 
 }
 ```
