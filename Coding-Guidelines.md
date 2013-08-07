@@ -7,7 +7,7 @@ These are the "guidelines" that we should follow.
 
 }
 ```
-* Classes should have Egyptian style braces for local variable declarations
+* Classes should have inline style braces for local variable declarations
 
 #### Interface/Protocol Declarations
 * Newline after `@interface`/`@Protocol` and before `@end`
