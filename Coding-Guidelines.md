@@ -21,6 +21,14 @@ These are the "guidelines" that we should follow.
 * Camel case starting with a lowercase for names of methods
 * Method names should clearly express the functionality of method thus removing ambiguity
 
+#### Property Access
+```
+self.view.hidden = YES;
+```
+is preferred to 
+```
+[self.view setHidden:YES];
+```
 #### Blocking
 ```
 // Methods
