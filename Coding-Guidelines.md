@@ -1,5 +1,8 @@
 These are the "guidelines" that we should follow.
 
+#### Strings
+Use `NSAttributedString` when appropriate.
+
 #### Class Declarations
 ```
 @implementation ClassName
