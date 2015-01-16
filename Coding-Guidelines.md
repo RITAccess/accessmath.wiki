@@ -1,4 +1,6 @@
 These are the "guidelines" that we should follow.
+#### Security
+Use [`NSSecureCoding`](http://http://nshipster.com/nssecurecoding/) when appropriate.
 
 #### Strings
 Use `NSAttributedString` when appropriate.
