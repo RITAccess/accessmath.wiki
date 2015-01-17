@@ -3,7 +3,7 @@ These are the "guidelines" that we should follow.
 Use [`NSSecureCoding`](http://http://nshipster.com/nssecurecoding/) when appropriate.
 
 #### Strings
-Use `NSAttributedString` when appropriate.
+Use `NSAttributedString` when displaying text to users.
 
 #### Class Declarations
 ```
