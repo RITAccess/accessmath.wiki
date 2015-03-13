@@ -18,5 +18,7 @@ Tree structure with our lectures (sessions)
 * Course -> ClassSession (session) -> ClassMaterial (exercises, lecture stream, etc.) 
 * UserNotes  
 
-
+Custom Keyboard Extension
+* Allow for deep integration with system
+* Gives us custom control over user input.
 
