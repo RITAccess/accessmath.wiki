@@ -1,4 +1,4 @@
-Table playground section
+Table "Workspace" section
 * SpriteKit
 
 Tree structure with our lectures
