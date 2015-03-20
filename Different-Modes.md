@@ -16,3 +16,6 @@
 * Can overwrite existing notes
 
 ### Lecture Connect 
+
+### Workspace
+* Make sure the side gutter has text and timestamp
