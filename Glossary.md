@@ -9,3 +9,9 @@ The information portrayed by the professor, streamed to the device or imported
 
 #### Note:
 Rich note taking object on top on session material created by the user.  
+
+|   |   |   |   |   |
+|---|---|---|---|---|
+|   |   |   |   |   |
+|   |   |   |   |   |
+|   |   |   |   |   |
