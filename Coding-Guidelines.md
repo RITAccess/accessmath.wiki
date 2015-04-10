@@ -1,4 +1,8 @@
 These are the "guidelines" that we should follow.
+
+#### CoreData
+
+[This is an example project][1] that uses core data the same way it's set up to be used in this project.
 #### Security
 Use [`NSSecureCoding`](http://http://nshipster.com/nssecurecoding/) when appropriate.
 
@@ -83,3 +87,5 @@ for (int i = 0; i < 10; i++) {
 * Inline comments should provide clarity to anything that may be ambiguous; code should be broken up well enough that lines shouldn't need additional explanation beyond method names
 
 ##### Any questions regarding clarification can be expressed in the discussion issue [#89](https://github.com/ritaccess/accessmath/issues/89)
+
+[1]: https://github.com/7imbrook/core-data-example/blob/master/test/MyTestObject.m
