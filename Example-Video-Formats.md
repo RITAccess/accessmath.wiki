@@ -1,5 +1,5 @@
 
-- **UIWebView**
+**UIWebView**
 
 https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIWebView_Class/
 
@@ -21,7 +21,7 @@ https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIWebView_
         NSURLRequest *request = [NSURLRequest requestWithURL:url];
         [[self myWebView] loadRequest:request];
 
-- **MPMoviePlayerViewController** 
+**MPMoviePlayerViewController** 
 
 https://developer.apple.com/library/ios/documentation/MediaPlayer/Reference/MPMoviePlayerViewController_class/
     - Allows for both urls to be inputted, as well as local videos to be played.
