@@ -47,4 +47,4 @@ http://stackoverflow.com/questions/20458711/mpmovieplayerviewcontroller-is-not-p
       [self.view addSubview:_moviePlayer.view];
       [_moviePlayer.moviePlayer play];
 
-**Current Version Using this functionality is Ios 8.3**
+**Current Version Using this functionality is iOS 8.3**
