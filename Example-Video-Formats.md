@@ -2,11 +2,10 @@
 **UIWebView**
 
 https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIWebView_Class/
-
-    - UIWebView is quick and will allow for multiple searches if you want to click through the video to other videos to persist. 
-    - Allows for both a normal url and embedded of the two
-    - Cannot give single instance of a video(needs to load from the internet) 
-    - Can continue with other videos after with youtube links
+ - UIWebView is quick and will allow for multiple searches if you want to click through the video to other videos to persist. 
+ - Allows for both a normal url and embedded of the two
+ - Cannot give single instance of a video(needs to load from the internet) 
+ - Can continue with other videos after with youtube links
 
 **Example code snippet of video using embedded code in UIWebView in the implementation file under DidLoadView**:
 
@@ -24,8 +23,8 @@ https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIWebView_
 **MPMoviePlayerViewController** 
 
 https://developer.apple.com/library/ios/documentation/MediaPlayer/Reference/MPMoviePlayerViewController_class/
-    - Allows for both urls to be inputted, as well as local videos to be played.
-    - Local videos need to be within the package themselves(i.e the app folder with the other resources)
+  -  Allows for both urls to be inputted, as well as local videos to be played.
+  -  Local videos need to be within the package themselves(i.e the app folder with the other resources)
 
 **Supported Formats**
 This class plays any movie or audio file supported in iOS. This includes both streamed content and fixed-length files. For movie files, this typically means files with the extensions .mov, .mp4, .mpv, and .3gp and using one of the following compression standards:
