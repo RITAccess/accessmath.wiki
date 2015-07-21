@@ -32,8 +32,8 @@ This can then be added as a child of “self”: [self addChild:newNode];
         
         for(SKNode *check in self.children){
             if([check.name hasPrefix:@"newNode"]){
-(this is where the actual change takes place, via the runAction ability of the SKSpriteNode being viewed.)
-                [self runAction:changeFace];
-                [check runAction:changeFace];
-            }
+        (this is where the actual change takes place, via the runAction ability of the SKSpriteNode         being viewed.)
+        [self runAction:changeFace];
+        [check runAction:changeFace];
+        }
         }
