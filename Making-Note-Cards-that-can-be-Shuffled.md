@@ -121,29 +121,29 @@ http://www.raywenderlich.com/63235/how-to-save-your-game-data-tutorial-part-1-of
 
 Example of encoding and decoding:
 
-       ` - (instancetype)initWithCoder:(NSCoder *)decoder`
-        `{`
-             `self = [self init];`
-             `if (self) {`
-                `_current = [decoder decodeObjectForKey:currentTexture];`
-                `_date = [decoder decodeObjectForKey:dateColor];`
-                `_pos1 = [decoder decodeCGPointForKey:posi1];`
-                `_pos2 = [decoder decodeCGPointForKey:posi2];`
-                `_pos3 = [decoder decodeCGPointForKey:posi3];`
-                `_statPos = [decoder decodeCGPointForKey:statPos];`
-                `_statPos2 = [decoder decodeCGPointForKey:statPos2];`
-                `_statPos3 = [decoder decodeCGPointForKey:statPos3];`
-                `_isStacked = [decoder decodeBoolForKey:isStacked];`
-             `}`
-           `return self;`
-        `}`
+`- (instancetype)initWithCoder:(NSCoder *)decoder`
+`{`
+    `self = [self init];`
+    `if (self) {`
+        `_current = [decoder decodeObjectForKey:currentTexture];`
+        `_date = [decoder decodeObjectForKey:dateColor];`
+        `_pos1 = [decoder decodeCGPointForKey:posi1];`
+        `_pos2 = [decoder decodeCGPointForKey:posi2];`
+        `_pos3 = [decoder decodeCGPointForKey:posi3];`
+        `_statPos = [decoder decodeCGPointForKey:statPos];`
+        `_statPos2 = [decoder decodeCGPointForKey:statPos2];`
+        `_statPos3 = [decoder decodeCGPointForKey:statPos3];`
+        `_isStacked = [decoder decodeBoolForKey:isStacked];`
+    `}`
+    `return self;`
+`}`
 
-        `- (void)encodeWithCoder:(NSCoder *)encoder`
-        `{`
-            `[encoder encodeObject:self.current forKey:currentTexture];`
-            `[encoder encodeObject:self.date forKey:dateColor];`
-            `[encoder encodeCGPoint:self.pos1 forKey:posi1];`
-            `[encoder encodeCGPoint:self.pos2 forKey:posi2];`
+`- (void)encodeWithCoder:(NSCoder *)encoder`
+`{`
+    `[encoder encodeObject:self.current forKey:currentTexture];`
+    `[encoder encodeObject:self.date forKey:dateColor];`
+    `[encoder encodeCGPoint:self.pos1 forKey:posi1];`
+    `[encoder encodeCGPoint:self.pos2 forKey:posi2];`
     `[encoder encodeCGPoint:self.pos3 forKey:posi3];`
     `[encoder encodeCGPoint:self.statPos forKey:statPos];`
     `[encoder encodeCGPoint:self.statPos2 forKey:statPos2];`
