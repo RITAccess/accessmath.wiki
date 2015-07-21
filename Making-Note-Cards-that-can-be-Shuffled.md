@@ -223,3 +223,22 @@ Example (provided at source as well):
 
 * This method works a lot better than having it appear on the same screen with the note cards, as zooming and panning will affect its orientation and size in a negative manner (meaning that it will disappear from the view at certain points, or just look extremely warped). This was the easiest solution.
 * Selecting a background can be done via the following code:
+
+        if(checkNode && ([checkNode.name hasPrefix:@"image"])){
+                [self.view removeGestureRecognizer:closeSwipe];
+                [self.view removeGestureRecognizer:zoomIn];
+        
+                SKTexture *tex = [self.scene.view textureFromNode:checkNode];
+                SKSpriteNode *paper = [[SKSpriteNode alloc] initWithTexture:tex];
+                paper.size = CGSizeMake(300, 200);
+        
+                SKSpriteNode *outliner = [self outlineNode];
+                [outliner addChild:paper];
+        
+                SKTexture *newTex = [self.scene.view textureFromNode:outliner];
+                [saveData sharedData].current = newTex;
+        
+                MoreShuffle *backy = [[MoreShuffle alloc] initWithSize:CGSizeMake(2000, 1768)];
+                SKView *view = (SKView *) self.view;
+                [view presentScene:backy];
+            }
