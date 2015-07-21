@@ -34,7 +34,36 @@ This can then be added as a child of “self”: [self addChild:newNode];
             if([check.name hasPrefix:@"newNode"]){
         //this is where the actual change takes place, via the runAction ability of the SKSpriteNode
         //being viewed.
-        [self runAction:changeFace];
-        [check runAction:changeFace];
+                [self runAction:changeFace];
+                [check runAction:changeFace];
             }
+        }
+
+* Finally, in order to make them both clickable and draggable, we start with the touchesBegan method, and count the number of taps the user makes.
+
+        - (void) touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event{
+            _tappedTwice = NO;
+            UITouch *touch = [touches anyObject];
+            CGPoint scenePosition = [touch locationInNode:self];
+    
+            SKNode *checkNode = [self nodeAtPoint:scenePosition];
+           /*
+           Checks to see if the node being clicked is the SKSpriteNode for the paper itself, and thus 
+           checks to see if it is being dragged or being double clicked to transition to another page.
+           */
+           if(checkNode && ([checkNode.name hasPrefix:@"newNode"])){
+                if([touch tapCount] == 2){
+                //this sends it to the Notes section of the app.)
+                _tappedTwice = YES;
+                NotesSection *nn = [[NotesSection alloc] initWithSize:CGSizeMake(1024, 768)];
+                SKView *view = (SKView *) self.view;
+                SKTransition *doors = [SKTransition doorsOpenVerticalWithDuration: 0.5];
+               [view presentScene:nn transition:doors];
+           }
+           else if([touch tapCount] == 1 && !_tappedTwice){
+             _activeDragNode = (SKSpriteNode *)checkNode;
+             //The following two lines brings the selected note card to the foremost view.
+            [checkNode removeFromParent];
+            [self addChild:checkNode];
+           }
         }
