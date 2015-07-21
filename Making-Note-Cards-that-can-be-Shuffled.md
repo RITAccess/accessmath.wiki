@@ -210,3 +210,16 @@ Example (provided at source as well):
 **Swipe Menu (change background of note cards)**
 
 * When a swipe from the user is detected, a new SKScene - that contains various backgrounds for the note cards for the user to choose from - slides out. The user has the choice to now choose from the images presented, or to swipe to the right to return to the previous screen.
+
+        - (void)leftFlip:(id)sender{
+            [self.view setCenter:CGPointMake(512, 384)];
+            [self.view removeGestureRecognizer:zoomIn];
+            [self.view removeGestureRecognizer:leftSwipe];
+            [self.view removeGestureRecognizer:panRecognizer];
+            backgroundImages *backy = [[backgroundImages alloc] initWithSize:CGSizeMake(1024, 768)];
+            SKView *view = (SKView *) self.view;
+            [view presentScene:backy];
+         }
+
+* This method works a lot better than having it appear on the same screen with the note cards, as zooming and panning will affect its orientation and size in a negative manner (meaning that it will disappear from the view at certain points, or just look extremely warped). This was the easiest solution.
+* Selecting a background can be done via the following code:
