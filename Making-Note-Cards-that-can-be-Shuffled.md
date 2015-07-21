@@ -241,4 +241,40 @@ Example (provided at source as well):
                 MoreShuffle *backy = [[MoreShuffle alloc] initWithSize:CGSizeMake(2000, 1768)];
                 SKView *view = (SKView *) self.view;
                 [view presentScene:backy];
+         }
+
+
+**Change text color**
+
+* There are five colors available for the text color for the dates/notes that appears on the note cards: white, light gray, gray, dark gray, and black. They are presented at the bottom left corner of the screen, and will change the color of the text according to the user’s preference.
+
+        else if (checkNode && [checkNode.name hasPrefix:@"color"]){
+                for(SKNode *check in self.children){
+                    if([check.name hasPrefix:@"newNode"]){
+                       for(SKLabelNode *label in check.children){
+                           if([checkNode.name isEqualToString:@"color1"]){
+                                label.fontColor = [SKColor blackColor];
+                                [saveData sharedData].date = label;
+                           }
+                           if([checkNode.name isEqualToString:@"color2"]){
+                                label.fontColor = [SKColor darkGrayColor];
+                                [saveData sharedData].date = label;
+                           }
+                           if([checkNode.name isEqualToString:@"color3"]){
+                                label.fontColor = [SKColor grayColor];
+                                [saveData sharedData].date = label;
+                           }
+                           if([checkNode.name isEqualToString:@"color4"]){
+                                label.fontColor = [SKColor lightGrayColor];
+                                [saveData sharedData].date = label;
+                           }
+                           if([checkNode.name isEqualToString:@"color5"]){
+                                label.fontColor = [SKColor whiteColor];
+                                [saveData sharedData].date = label;
+                           }
+                        }
+                    }
+                }
             }
+          [[saveData sharedData] save];
+       }
