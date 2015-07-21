@@ -112,3 +112,41 @@ http://cupial.eu/working-with-collisions-and-contacts-in-sprite-kit/
 **Save Mechanics for SpriteKit scene**
 
 http://www.raywenderlich.com/63235/how-to-save-your-game-data-tutorial-part-1-of-2
+
+* Initial implementation came from this tutorial
+* Altered the files to suit the needs of the project
+* Added the properties to the interface files to keep track of the background that the user wants, as well as to keep track of the particular positions they are saved at, or if they want it stacked in their initial positions
+* NSCoding is the primary save method
+* I had no concise method to saving any of the user’s preferences when I first began researching. I had attempted to utilize NSUserDefaults at first, but it did not seem to fit as well when using SpriteKit.
+
+Example of encoding and decoding:
+
+       ` - (instancetype)initWithCoder:(NSCoder *)decoder`
+        `{`
+             `self = [self init];`
+             `if (self) {`
+                `_current = [decoder decodeObjectForKey:currentTexture];`
+                `_date = [decoder decodeObjectForKey:dateColor];`
+                `_pos1 = [decoder decodeCGPointForKey:posi1];`
+                `_pos2 = [decoder decodeCGPointForKey:posi2];`
+                `_pos3 = [decoder decodeCGPointForKey:posi3];`
+                `_statPos = [decoder decodeCGPointForKey:statPos];`
+                `_statPos2 = [decoder decodeCGPointForKey:statPos2];`
+                `_statPos3 = [decoder decodeCGPointForKey:statPos3];`
+                `_isStacked = [decoder decodeBoolForKey:isStacked];`
+             `}`
+           `return self;`
+        `}`
+
+        `- (void)encodeWithCoder:(NSCoder *)encoder`
+        `{`
+            `[encoder encodeObject:self.current forKey:currentTexture];`
+            `[encoder encodeObject:self.date forKey:dateColor];`
+            `[encoder encodeCGPoint:self.pos1 forKey:posi1];`
+            `[encoder encodeCGPoint:self.pos2 forKey:posi2];`
+    `[encoder encodeCGPoint:self.pos3 forKey:posi3];`
+    `[encoder encodeCGPoint:self.statPos forKey:statPos];`
+    `[encoder encodeCGPoint:self.statPos2 forKey:statPos2];`
+    `[encoder encodeCGPoint:self.statPos3 forKey:statPos3];`
+    `[encoder encodeBool:self.isStacked forKey:isStacked];`
+`}`
