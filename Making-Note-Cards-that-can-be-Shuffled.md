@@ -182,3 +182,31 @@ In order to load the saved data, the properties can be used in the following man
 
          newNode.position = [saveData sharedData].pos1;
         [[saveData sharedData] save];
+
+
+**Creating a border for SpriteKit scene**
+
+http://stackoverflow.com/questions/29084188/preventing-skspritenode-from-going-off-screen
+
+* Utilizing constraints worked far better than instantiating physics for “self”, as the bodyWithEdgeLoopFromRect: self.frame did nothing when I used it at first. 
+
+        [self setPhysicsBody:[SKPhysicsBody bodyWithEdgeLoopFromRect:self.frame]]; 
+
+http://stackoverflow.com/questions/22900298/add-boundaries-to-an-skscene
+
+* Keeps the note cards within the boundaries of the screen, even if it is zoomed, resized, etc.
+
+Example (provided at source as well):
+
+        // get the screensize CGSize scr = self.scene.frame.size; 
+
+        // setup a position constraint 
+        SKConstraint *c = [SKConstraint positionX:[SKRange rangeWithLowerLimit:0 upperLimit:scr.width]     
+                                        Y:[SKRange rangeWithLowerLimit:0 upperLimit:scr.width]]; 
+
+        gameFish.constraints = @[c]; // can take an array of constraints
+
+
+**Swipe Menu (change background of note cards)**
+
+* When a swipe from the user is detected, a new SKScene - that contains various backgrounds for the note cards for the user to choose from - slides out. The user has the choice to now choose from the images presented, or to swipe to the right to return to the previous screen.
