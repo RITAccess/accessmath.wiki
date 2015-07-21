@@ -7,3 +7,33 @@
         pap.position = CGPointMake(CGRectGetMidX(outline1.frame), CGRectGetMidY(outline1.frame));
         outline1 = [self outlineNode];
         [outline1 addChild:pap]; 
+
+* In order for them to move as one, a texture should be made of the combined objects. Creating an SKTexture is especially helpful for when the user needs to change the background color of the node.
+http://stackoverflow.com/questions/19063796/confusion-skspritenode-sktexture-difference
+
+        SKTexture *tex = [self.scene.view textureFromNode:outline1];
+        newNode = [SKSpriteNode spriteNodeWithTexture:tex];
+        newNode.name = @"newNode";
+
+This can then be added as a child of “self”: [self addChild:newNode];
+
+* Now that a texture for the node has been created, generating the change is very simple:
+        
+        SKTexture *tex = [self.scene.view textureFromNode:checkNode];
+        SKSpriteNode *paper = [[SKSpriteNode alloc] initWithTexture:tex];
+        paper.size = CGSizeMake(300, 200);
+        
+        SKSpriteNode *outliner = [self outlineNode];
+        [outliner addChild:paper];
+        
+        SKTexture *newTex = [self.scene.view textureFromNode:outliner];
+        
+        SKAction* changeFace = [SKAction setTexture:newTex];
+        
+        for(SKNode *check in self.children){
+            if([check.name hasPrefix:@"newNode"]){
+(this is where the actual change takes place, via the runAction ability of the SKSpriteNode being viewed.)
+                [self runAction:changeFace];
+                [check runAction:changeFace];
+            }
+        }
