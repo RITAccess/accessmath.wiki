@@ -277,4 +277,18 @@ Example (provided at source as well):
                 }
             }
           [[saveData sharedData] save];
-       }
+        }
+
+
+Then by simply setting that to be initialized when the screen is created, the user’s color of choice will be presented:
+
+        //Note: always check to see if it is nil first, as the program will crash if it is.
+        if ([saveData sharedData].date != nil) {
+                date = [saveData sharedData].date;
+        }
+        else{
+                date = [self dateNode];
+        }
+
+
+**Deployment Target (iOS version): 8.3**
