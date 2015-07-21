@@ -67,3 +67,24 @@ This can then be added as a child of “self”: [self addChild:newNode];
             [self addChild:checkNode];
            }
         }
+
+
+If it is being dragged, touchesMoved is called. The following code allows for the dragging to be a seamless movement controlled by the user.
+
+        -(void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event{
+            if(_activeDragNode != nil){
+               UITouch *touch = [touches anyObject];
+               CGPoint scenePosition = [touch locationInNode:self];
+               CGPoint lastPos = [touch previousLocationInNode:self];
+        
+               CGPoint newLoc = CGPointMake(_activeDragNode.position.x + (scenePosition.x - lastPos.x),   
+                                            _activeDragNode.position.y + (scenePosition.y - lastPos.y));
+        
+               _activeDragNode.position = newLoc;
+            }
+    
+        }
+
+Lastly, in touchesEnded, the only thing needed is this: _activeDragNode = nil;
+
+http://www.boxesofbabies.com/tutorial/detail/6/Dragging-Sprites-Around-In-SpriteKit
