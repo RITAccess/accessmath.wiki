@@ -97,13 +97,13 @@ http://www.boxesofbabies.com/tutorial/detail/6/Dragging-Sprites-Around-In-Sprite
 * Each note card that is created needs to have its physicsBody instantiated in order to keep the offset.
 * Utilizing the physicsBody of the node to detect the “collisions” among any the note cards seemed like the smartest route to take. The only extra addition was to stop the view from falling out of the screen (by turning off its gravity), and by disabling its rotation so that it wouldn’t spin like a wheel every time a “collision” occurred.
 
-       newNode.physicsBody = [SKPhysicsBody bodyWithRectangleOfSize:CGSizeMake(20, 20)];
-       newNode.physicsBody.categoryBitMask = outline1Category; (represents itself)
-       newNode.physicsBody.contactTestBitMask = outline2Category | outline3Category;
-       newNode.physicsBody.collisionBitMask = outline2Category | outline3Category;
-       //contactTestBitMask and collisionBitMask defines the categories that create the collision effect
-       newNode.physicsBody.affectedByGravity = NO; (won’t fall out of view this way)
-       newNode.physicsBody.allowsRotation = NO; (keeps an upright orientation)
+        newNode.physicsBody = [SKPhysicsBody bodyWithRectangleOfSize:CGSizeMake(20, 20)];
+        newNode.physicsBody.categoryBitMask = outline1Category; (represents itself)
+        newNode.physicsBody.contactTestBitMask = outline2Category | outline3Category;
+        newNode.physicsBody.collisionBitMask = outline2Category | outline3Category;
+        //contactTestBitMask and collisionBitMask defines the categories that create the collision effect
+        newNode.physicsBody.affectedByGravity = NO; (won’t fall out of view this way)
+        newNode.physicsBody.allowsRotation = NO; (keeps an upright orientation)
 
 http://cupial.eu/working-with-collisions-and-contacts-in-sprite-kit/
 
