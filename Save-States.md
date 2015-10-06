@@ -210,14 +210,30 @@ Update: all assignments are check marked and are saved as such and won’t chang
 
 http://www.raywenderlich.com/1914/nscoding-tutorial-for-ios-how-to-save-your-app-data
 
-NSCoding consists of encodeWithCoder which saves data that needs to be saved, and intiWithCoder which decodes and retrieves the state of the data that was encoded.
+This tutorial gives an in-depth walkthrough of how NSCoding works to create a basic save functionality for the SpriteKit section.
+
+It consists of several functions that form the basis for saving via NSCoding, the most common being: 
+- (instancetype)initWithCoder:(NSCoder *)decoder: "deserializes" the data; initializes a new instance with data
+
+- (void)encodeWithCoder:(NSCoder *)encoder: "serializes" that data; allows the data to persist even when app has been closed
+
++(NSString*)filePath: creates the path where the data will be stored
+
++(instancetype)loadInstance: so long as decoded data is not nil, makes a NSData instance from it
+
++ (instancetype)sharedData: allows for access to the same instance of saved data
+
+-(void)save: gets data from class instance then saves it to file
+
+*Note: Additional functions can be implemented depending on what the program requires, however, this is the basic framework for this particular use of NSCoding.
 
 **Example of NSCoding encoding and decoding:**
 
-    #define kTitleKey       @"Title"
-    #define kRatingKey      @"Rating"
+    //define kTitleKey       @"Title"
+    //define kRatingKey      @"Rating"
  
     - (void) encodeWithCoder:(NSCoder *)encoder {
+        //note that 'title' and 'rating' are both located in the .h file
         [encoder encodeObject:_title forKey:kTitleKey];
         [encoder encodeFloat:_rating forKey:kRatingKey];
     }
@@ -226,6 +242,16 @@ NSCoding consists of encodeWithCoder which saves data that needs to be saved, an
         NSString *title = [decoder decodeObjectForKey:kTitleKey];
         float rating = [decoder decodeFloatForKey:kRatingKey];
         return [self initWithTitle:title rating:rating];
+    }
+
+    +(NSString*)filePath {
+      static NSString* filePath = nil;
+      if (!filePath) {
+         filePath = 
+         [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject]
+         stringByAppendingPathComponent:@"gamedata"];
+      }
+      return filePath;
     }
 
 **Current iOS Version for save states:** 8.3
