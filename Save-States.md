@@ -221,7 +221,7 @@ It consists of several functions that form the basis for saving via NSCoding, th
 
 - +(instancetype)loadInstance: so long as decoded data is not nil, makes a NSData instance from it
 
-- + (instancetype)sharedData: allows for access to the same instance of saved data
+- +(instancetype)sharedData: allows for access to the same instance of saved data
 
 - -(void)save: gets data from class instance then saves it to file
 
@@ -244,14 +244,41 @@ It consists of several functions that form the basis for saving via NSCoding, th
         return [self initWithTitle:title rating:rating];
     }
 
-    +(NSString*)filePath {
-      static NSString* filePath = nil;
-      if (!filePath) {
-         filePath = 
-         [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject]
-         stringByAppendingPathComponent:@"gamedata"];
-      }
-      return filePath;
+    + (NSString*)filePath {
+        static NSString* filePath = nil;
+        if (!filePath) {
+           filePath = 
+           [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject]
+           stringByAppendingPathComponent:@"data"];
+        }
+        return filePath;
+    }
+
+    + (instancetype)loadInstance {
+          NSData* decodedData = [NSData dataWithContentsOfFile: [RWGameData filePath]];
+          if (decodedData) {
+            //With respect to the tutorial, RWGameData is the name of the file in which these methods are located.
+            RWGameData* gameData = [NSKeyedUnarchiver unarchiveObjectWithData:decodedData];
+            return gameData;
+          }
+ 
+          return [[RWGameData alloc] init];
+    }
+
+    + (instancetype)sharedData {
+         static id sharedInstance = nil;
+ 
+         static dispatch_once_t onceToken;
+         dispatch_once(&onceToken, ^{
+            sharedInstance = [self loadInstance];
+         });
+ 
+         return sharedInstance;
+    }
+
+    - (void)save {
+          NSData* encodedData = [NSKeyedArchiver archivedDataWithRootObject: self];
+          [encodedData writeToFile:[RWGameData filePath] atomically:YES];
     }
 
 **Current iOS Version for save states:** 8.3
