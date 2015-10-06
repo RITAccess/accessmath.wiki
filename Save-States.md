@@ -209,21 +209,22 @@ Update: all assignments are check marked and are saved as such and won’t chang
 **NSCoding**
 
 http://www.raywenderlich.com/1914/nscoding-tutorial-for-ios-how-to-save-your-app-data
+http://www.raywenderlich.com/63235/how-to-save-your-game-data-tutorial-part-1-of-2
 
 This tutorial gives an in-depth walkthrough of how NSCoding works to create a basic save functionality for the SpriteKit section.
 
 It consists of several functions that form the basis for saving via NSCoding, the most common being: 
-- -(instancetype)initWithCoder:(NSCoder *)decoder: "deserializes" the data; initializes a new instance with data
+- -(instancetype) initWithCoder:(NSCoder *)decoder: _"deserializes" the data; initializes a new instance with data_
 
-- -(void)encodeWithCoder:(NSCoder *)encoder: "serializes" that data; allows the data to persist even when app has been closed
+- -(void) encodeWithCoder:(NSCoder *)encoder: _"serializes" that data; allows the data to persist even when app has been closed_
 
-- +(NSString*)filePath: creates the path where the data will be stored
+- +(NSString*) filePath: _creates the path where the data will be stored_
 
-- +(instancetype)loadInstance: so long as decoded data is not nil, makes a NSData instance from it
+- +(instancetype) loadInstance: _so long as decoded data is not nil, makes a NSData instance from it_
 
-- +(instancetype)sharedData: allows for access to the same instance of saved data
+- +(instancetype) sharedData: _allows for access to the same instance of saved data_
 
-- -(void)save: gets data from class instance then saves it to file
+- -(void) save: _gets data from class instance then saves it to file_
 
 *Note: Additional functions can be implemented depending on what the program requires, however, this is the basic framework for this particular use of NSCoding.
 
