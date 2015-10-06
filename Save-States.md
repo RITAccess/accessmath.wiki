@@ -211,7 +211,7 @@ Update: all assignments are check marked and are saved as such and won’t chang
 http://www.raywenderlich.com/1914/nscoding-tutorial-for-ios-how-to-save-your-app-data
 http://www.raywenderlich.com/63235/how-to-save-your-game-data-tutorial-part-1-of-2
 
-This tutorial gives an in-depth walkthrough of how NSCoding works to create a basic save functionality for the SpriteKit section.
+These tutorials give in-depth walkthroughs on how NSCoding works to create a basic save functionality for the SpriteKit section.
 
 It consists of several functions that form the basis for saving via NSCoding, the most common being: 
 - -(instancetype) initWithCoder:(NSCoder *)decoder: _"deserializes" the data; initializes a new instance with data_
