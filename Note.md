@@ -1,4 +1,5 @@
-Current fields for note model are
+### Model
+Current fields are:
 
 * title 
 * content 
@@ -9,3 +10,6 @@ Current fields for note model are
 * location
 * external URL - supporting video URL to map note to specific external resources
 * modified date
+
+Possible to instantiate the View within the Srite node?
+
