@@ -89,3 +89,18 @@ for (int i = 0; i < 10; i++) {
 ##### Any questions regarding clarification can be expressed in the discussion issue [#89](https://github.com/ritaccess/accessmath/issues/89)
 
 [1]: https://github.com/7imbrook/core-data-example/blob/master/test/MyTestObject.m
+
+# Testing
+
+## Relationships
+Relationships and connections between classes shouldn't break  
+
+## Setup
+Instantiate classes consistently (this will prevent unwanted behavior).
+
+## Naming
+Name all test classes `ClassnameTest.m`  
+Avoid renaming methods. If needed use Xcode's redaction tools.
+
+## Usage
+Still using [SenTesting](http://www.quantum-step.com/download/sources/mystep/OCUnit/SourceCode/SenTestingKit/Documentation/IntroSenTestingKit.html) in an effort to continue support of iOS 6.
