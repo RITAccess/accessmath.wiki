@@ -1,3 +1,24 @@
+
+## Model
+
+**Note**  
+Current fields are:
+
+* title 
+* content 
+* backgroundColor 
+* fontColor
+* keywords - mapping lecture content to note content (different than user-tagging)
+* type - given by teacher, definition, equation, etc
+* location
+* external URL - supporting video URL to map note to specific external resources
+* modified date
+
+Possible to instantiate the View within the Sprite node?
+
+
+## Save States   
+
 NSUserDefault saves the state of the given input. This is usually used with smaller and simpler pieces of information. 
 https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSUserDefaults_Class/
 
