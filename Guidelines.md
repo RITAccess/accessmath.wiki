@@ -104,3 +104,17 @@ Avoid renaming methods. If needed use Xcode's redaction tools.
 
 ## Usage
 Still using [SenTesting](http://www.quantum-step.com/download/sources/mystep/OCUnit/SourceCode/SenTestingKit/Documentation/IntroSenTestingKit.html) in an effort to continue support of iOS 6.
+
+# Debugging
+
+Steps to debugging:
+
+1. Make sure you're up to date on a stable commit (git bisect is your friend!)  
+1. Clean build
+1. Rebuild
+1. Breakpoints!
+1. Bootcycle Xcode
+1. Re-clone project
+
+Weird bugs we've found
+* -debugiphoneos: needed to reclone project
