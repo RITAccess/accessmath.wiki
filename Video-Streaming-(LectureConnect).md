@@ -1,7 +1,9 @@
 LectureConnect is the server side of AccessMath. It handles streaming lectures to devices, managing lecture instances, and the hosting of the admin console. The live testing server management console sits at http://michaeltimbrook.com:3000 and the socket connections are received on port 9000.
 
 ### Setup
-1. TODO:
+1. Switch on video recording on the Camera. Make sure it is connected to the system also serving as the Server
+2. Run nginx server. Use ffmpeg to convert the rtmp stream to http (iOS only supports HTTP live streaming)
+3. Use the server IP in the iOS app for streaming. (LectureViewContainer) 
 
 Wants?
 Any delegate methods that you want please submit an issue and assign it to me. (7imbrook)
